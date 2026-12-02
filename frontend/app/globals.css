@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --focus-ring: #5ec4a8;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: #2b3430 #0e1110;
+  }
+
+  body {
+    background-color: #0a0c0b;
+    background-image:
+      radial-gradient(circle at 12% -12%, rgba(211, 163, 76, 0.09), transparent 38%),
+      radial-gradient(circle at 88% 0%, rgba(58, 168, 140, 0.07), transparent 34%);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(230, 189, 109, 0.28);
+    color: #eef2ef;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0e1110;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2b3430;
+    border: 2px solid #0e1110;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b4742;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-ink-700 bg-ink-900/85 shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset,0_18px_45px_-28px_rgba(0,0,0,0.9)] backdrop-blur-sm;
+  }
+
+  .khmer-input,
+  .khmer-label {
+    font-family: "Noto Sans Khmer", "Khmer UI", "Leelawadee UI", "Khmer OS",
+      "Segoe UI", system-ui, sans-serif;
+    font-feature-settings: "kern" 1, "liga" 1;
+    word-break: break-word;
+  }
+
+  .khmer-input {
+    line-break: auto;
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cross-browser range styling for the audio and effect sliders. */
+  .range-brass {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 20px;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .range-brass::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #2b3430;
+  }
+
+  .range-brass::-moz-range-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #2b3430;
+  }
+
+  .range-brass::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 2px solid #0a0c0b;
+    border-radius: 999px;
+    background: #e6bd6d;
+    box-shadow: 0 0 0 1px rgba(230, 189, 109, 0.35);
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  .range-brass::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 2px solid #0a0c0b;
+    border-radius: 999px;
+    background: #e6bd6d;
+    box-shadow: 0 0 0 1px rgba(230, 189, 109, 0.35);
+    transition: transform 120ms ease, background-color 120ms ease;
+  }
+
+  .range-brass:hover::-webkit-slider-thumb {
+    background: #f0d59a;
+  }
+
+  .range-brass:hover::-moz-range-thumb {
+    background: #f0d59a;
+  }
+
+  .range-brass:active::-webkit-slider-thumb {
+    transform: scale(1.15);
+  }
+
+  .range-brass:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .range-brass:focus-visible {
+    outline: none;
+  }
+
+  .range-brass:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      0 0 0 2px #0a0c0b,
+      0 0 0 4px #5ec4a8;
+  }
+
+  .range-brass:focus-visible::-moz-range-thumb {
+    box-shadow:
+      0 0 0 2px #0a0c0b,
+      0 0 0 4px #5ec4a8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
